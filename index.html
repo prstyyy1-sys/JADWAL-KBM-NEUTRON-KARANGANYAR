@@ -1,0 +1,3504 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<base target="_top">
+<meta charset="utf-8">
+<title>JADWAL KBM NEUTRON KARANGANYAR</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--navy:#142b4a;--blue:#2463eb;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb}*{box-sizing:border-box}body {
+margin: 0;
+background: var(--bg);
+font-family: 'Poppins', sans-serif;
+color: var(--ink);
+}
+
+button, select, input, textarea {
+font-family: 'Poppins', sans-serif;
+}.hero{background:linear-gradient(120deg,#7f1d1d,#dc2626);color:white;padding:28px max(22px,calc((100% - 1180px)/2))}.hero h1{
+font-family:'Anton',sans-serif !important;
+font-weight:400 !important;
+margin:0 0 7px;
+font-size:38px;
+letter-spacing:1px;
+text-transform:uppercase;
+}.hero p{margin:0;color:#dbeafe}main{max-width:1180px;margin:24px auto;padding:0 18px 50px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 5px 18px #0f172a08}.toolbar,.stats,.week-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}/* Mengatur jarak kartu statistik */
+.stats {
+gap: 14px;
+margin-bottom: 14px;
+}.toolbar{justify-content:space-between;margin-bottom:16px}.controls,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:end}label{display:block;font-size:12px;color:var(--muted);font-weight:bold;margin-bottom:6px}select,button{font:inherit;border-radius:10px;border:1px solid #cbd5e1;padding:10px 13px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:bold;transition:.18s}button:hover{transform:translateY(-2px);box-shadow:0 7px 16px #1e40af20}button.primary{
+background:linear-gradient(120deg,#7f1d1d,#dc2626);
+color:white;
+border-color:#991b1b;
+}
+
+button.dark{
+background:#64748b;
+color:white;
+border-color:#475569;
+}
+/* Tombol Cetak Minggu Ini */
+button.week-print{
+background:linear-gradient(120deg,#1d4ed8,#3b82f6);
+color:white;
+border-color:#1d4ed8;
+}
+.stat span,.week-head small{font-size:12px;color:var(--muted)}.week{margin:14px 0;transition:.2s}.week:hover{box-shadow:0 12px 28px #1e40af14;border-color:#b8cdf5}.week-head{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:13px}.week-head h2{font-size:17px;margin:0}.day{margin:12px 0}.day-title{display:flex;justify-content:space-between;background:#f1f6ff;padding:9px 12px;border-radius:9px;color:#173b70;font-weight:bold}.entry{display:grid;grid-template-columns:110px 1fr 1fr;gap:12px;padding:12px;border-bottom:1px solid #edf1f6;transition:background .15s}.entry:hover{background:#f8fbff}.time{font-weight:bold;color:#2459a6}.subject{font-weight:bold}.meta{font-size:12px;color:var(--muted);margin-top:4px}.empty,.loading{padding:28px;text-align:center;color:var(--muted)}.notice{color:var(--muted);font-size:12px;margin-top:14px}.print-heading{display:none}@media(max-width:650px){.entry{grid-template-columns:1fr;gap:5px}.hero h1{
+font-family:'Anton',sans-serif !important;
+font-size:22px;
+}.toolbar,.controls{width:100%}.controls>div{flex:1}.controls select{width:100%}}
+@media print{
+body{background:white}
+.hero{background:white!important;color:#111;padding:0 0 14px;border-bottom:2px solid #222}
+.hero p{color:#333}
+main{max-width:none;margin:0;padding:12px 0}
+
+.toolbar,.stats,.actions,.notice{
+display:none!important;
+}
+/* Sembunyikan statistik tentor saat print */
+main > section.panel[style*="margin-bottom:18px"] {
+display: none !important;
+}
+
+/* Sembunyikan semua tombol saat dicetak */
+button {
+display: none !important;
+}
+
+.panel,.week{
+box-shadow:none;
+border:0;
+padding:0;
+}
+.panel,.week{
+box-shadow:none;
+border:0;
+padding:0;
+}
+
+/* Izinkan jadwal satu minggu mengalir ke halaman berikutnya */
+.week{
+break-inside:auto !important;
+page-break-inside:auto !important;
+margin:16px 0;
+}
+
+/* Judul minggu jangan terpisah dari jadwal */
+.week-head{
+border-bottom:1px solid #555;
+break-after:avoid;
+page-break-after:avoid;
+}
+
+/* Judul tanggal tetap bersama sesi pertama */
+.day-title{
+background:#eee!important;
+color:#111;
+print-color-adjust:exact;
+break-after:avoid;
+page-break-after:avoid;
+}
+
+/* Setiap baris jadwal tidak terpotong */
+.entry{
+padding:7px 5px;
+break-inside:avoid;
+page-break-inside:avoid;
+}
+
+.print-heading{
+display:block!important;
+break-after:avoid;
+page-break-after:avoid;
+}
+
+/* KARTU STATISTIK BERJAJAR */
+.stats {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+margin-bottom:18px;
+}
+
+.stat {
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:5px;
+min-height:85px;
+}
+
+/* TAMPILAN HP */
+@media(max-width:650px) {
+.stats {
+grid-template-columns:1fr;
+}
+}
+
+/* TUTUP CSS CETAK JADWAL UTAMA */
+}
+
+/* =================================
+DESAIN CETAK JADWAL SISWA
+================================= */
+
+#studentPrint {
+display:none;
+font-family:'Poppins',sans-serif;
+color:#172b4d;
+}
+
+.student-page {
+width:100%;
+background:#fff;
+padding:18px;
+}
+
+.student-header {
+display:grid;
+grid-template-columns:1fr 190px;
+align-items:center;
+gap:20px;
+padding-bottom:16px;
+border-bottom:4px solid #173b70;
+}
+
+.student-header h1 {
+font-size:27px;
+font-weight:800;
+margin:0;
+color:#142b4a;
+}
+
+.student-header p {
+margin:5px 0 0;
+color:#64748b;
+font-size:13px;
+font-weight:600;
+}
+
+.student-logo {
+width:180px;
+max-height:75px;
+object-fit:contain;
+justify-self:end;
+}
+
+.student-info {
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:12px;
+margin:18px 0;
+}
+
+.student-info-box {
+padding:13px;
+border-radius:9px;
+background:#f1f5f9;
+border-left:5px solid #dc2626;
+}
+
+.student-info-box small {
+display:block;
+color:#64748b;
+font-size:10px;
+font-weight:600;
+text-transform:uppercase;
+}
+
+.student-info-box strong {
+display:block;
+margin-top:5px;
+font-size:16px;
+color:#173b70;
+}
+
+.student-days {
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:13px;
+align-items:start;
+}
+
+.student-day {
+break-inside:avoid;
+page-break-inside:avoid;
+}
+
+.student-day-title {
+background:#173b70;
+color:white;
+padding:11px;
+text-align:center;
+border-radius:8px;
+font-size:17px;
+font-weight:800;
+margin-bottom:9px;
+}
+
+.student-date {
+background:#eaf0f8;
+border:1px solid #d6dfed;
+border-radius:9px;
+padding:9px;
+margin-bottom:9px;
+}
+
+.student-date-label {
+font-size:11px;
+color:#64748b;
+font-weight:600;
+margin-bottom:7px;
+}
+
+.student-session {
+background:#fff;
+border:1px solid #d7e0ec;
+border-radius:9px;
+margin-bottom:8px;
+overflow:hidden;
+break-inside:avoid;
+}
+
+.student-session-main {
+padding:12px;
+border-left:5px solid #dc2626;
+background:#f8fafc;
+}
+
+.student-session-subject {
+font-size:15px;
+font-weight:800;
+color:#173b70;
+}
+
+.student-session-detail {
+font-size:11px;
+color:#475569;
+margin-top:5px;
+line-height:1.7;
+}
+
+.student-session-time {
+padding:9px 12px;
+background:#173b70;
+color:#fff;
+font-weight:700;
+font-size:13px;
+text-align:center;
+}
+
+.student-footer {
+margin-top:20px;
+padding-top:10px;
+border-top:1px solid #cbd5e1;
+text-align:center;
+font-size:10px;
+color:#64748b;
+}
+
+/* KHUSUS HALAMAN CETAK */
+
+
+/* =====================================
+CSS KHUSUS CETAK JADWAL SISWA
+===================================== */
+
+#studentPrint {
+display:none;
+}
+
+/* Mode cetak siswa saja */
+@media print {
+
+body.student-print-mode > *:not(#studentPrint) {
+display:none !important;
+}
+
+body.student-print-mode #studentPrint {
+display:block !important;
+}
+
+body.student-print-mode .student-page {
+display:block !important;
+padding:0;
+width:100%;
+}
+
+body.student-print-mode .student-day-title,
+body.student-print-mode .student-session-time,
+body.student-print-mode .student-info-box {
+-webkit-print-color-adjust:exact !important;
+print-color-adjust:exact !important;
+}
+
+@page {
+size: A4 portrait;
+margin: 10mm;
+}
+
+body.student-print-mode .student-page {
+page-break-after: avoid;
+break-after: avoid;
+}
+
+body.student-print-mode .student-days {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.student-print-mode .student-session {
+break-inside: avoid;
+page-break-inside: avoid;
+}
+
+/* Semua minggu tersusun berurutan */
+body.student-print-mode .student-week-page {
+break-after: auto;
+page-break-after: auto;
+}
+
+/* Jangan memotong kartu jadwal */
+body.student-print-mode .student-session {
+break-inside: avoid;
+page-break-inside: avoid;
+}
+
+@page {
+size: A4 portrait;
+margin: 10mm;
+}
+
+}
+
+
+
+/* CETAK SEMUA MINGGU SISWA */
+
+/* Sembunyikan judul minggu dan nama hari */
+body.student-all-weeks .student-week-heading,
+body.student-all-weeks .student-day-title {
+display: none !important;
+}
+
+/* Periode dan kelas tetap ditampilkan */
+body.student-all-weeks .student-info {
+display: grid !important;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 12px;
+margin: 15px 0;
+}
+
+
+/* Semua kartu jadwal mengalir berurutan */
+body.student-all-weeks .student-week-page {
+margin: 0 !important;
+padding: 0 !important;
+border: none !important;
+box-shadow: none !important;
+break-after: auto !important;
+page-break-after: auto !important;
+}
+
+/* Susunan kartu */
+body.student-all-weeks .student-days {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 10px;
+}
+
+/* Satu tanggal menjadi satu kelompok kartu */
+body.student-all-weeks .student-day {
+break-inside: avoid;
+page-break-inside: avoid;
+min-width: 0;
+}
+
+/* Kartu jadwal tidak terpotong */
+body.student-all-weeks .student-session {
+break-inside: avoid !important;
+page-break-inside: avoid !important;
+}
+
+/* Footer hanya sekali */
+body.student-all-weeks .student-footer {
+break-before: auto;
+page-break-before: auto;
+}
+
+/* Cetak tanpa pemisah minggu */
+@media print {
+body.student-all-weeks .student-week-page {
+break-after: auto !important;
+page-break-after: auto !important;
+}
+}
+@media print {
+@page {
+size: A4 portrait;
+margin: 10mm;
+}
+}
+/* PERBAIKAN TAMPILAN CETAK SISWA */
+@media print {
+
+body.student-print-mode {
+background: white !important;
+}
+
+body.student-print-mode #studentPrint {
+display: block !important;
+width: 100% !important;
+font-family: 'Poppins', sans-serif !important;
+color: #172b4d !important;
+}
+
+body.student-print-mode .student-page {
+width: 100% !important;
+padding: 0 !important;
+background: white !important;
+}
+
+body.student-print-mode .student-header {
+display: grid !important;
+grid-template-columns: 1fr 180px !important;
+align-items: center !important;
+gap: 20px !important;
+padding-bottom: 16px !important;
+border-bottom: 4px solid #173b70 !important;
+}
+
+body.student-print-mode .student-logo {
+display: block !important;
+width: 180px !important;
+max-width: 180px !important;
+max-height: 75px !important;
+object-fit: contain !important;
+}
+
+body.student-print-mode .student-info {
+display: grid !important;
+grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+gap: 12px !important;
+margin: 18px 0 !important;
+}
+
+body.student-print-mode .student-info-box {
+padding: 13px !important;
+background: #f1f5f9 !important;
+border-left: 5px solid #dc2626 !important;
+border-radius: 9px !important;
+}
+
+body.student-print-mode .student-days {
+display: grid !important;
+grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+gap: 13px !important;
+align-items: start !important;
+}
+
+body.student-print-mode .student-session {
+display: block !important;
+border: 1px solid #d7e0ec !important;
+border-radius: 9px !important;
+margin-bottom: 8px !important;
+overflow: hidden !important;
+break-inside: avoid !important;
+}
+
+body.student-print-mode .student-session-main {
+padding: 12px !important;
+background: #f8fafc !important;
+}
+
+body.student-print-mode .student-session-time {
+padding: 9px 12px !important;
+background: #173b70 !important;
+color: white !important;
+}
+
+body.student-print-mode .student-footer {
+margin-top: 20px !important;
+text-align: center !important;
+}
+}
+
+
+/* =================================
+MODAL NOTIFIKASI NEUTRON PREMIUM
+================================= */
+
+.neutron-modal {
+display: none !important;
+position: fixed !important;
+inset: 0 !important;
+z-index: 99999 !important;
+
+background: rgba(15, 23, 42, 0.68) !important;
+backdrop-filter: blur(8px);
+
+align-items: center !important;
+justify-content: center !important;
+padding: 20px !important;
+}
+
+.neutron-modal.show {
+display: flex !important;
+}
+
+.neutron-modal-box {
+width: 100%;
+max-width: 390px;
+
+background: #ffffff;
+border-radius: 22px;
+padding: 32px 26px 26px;
+
+text-align: center;
+
+border: 1px solid #f1f1f1;
+box-shadow: 0 25px 70px rgba(0,0,0,.25);
+
+animation: neutronPop .35s cubic-bezier(.16,1,.3,1);
+}
+
+/* ICON MODERN NEUTRON */
+.neutron-modal-icon {
+width: 76px;
+height: 76px;
+margin: 0 auto 20px;
+border-radius: 24px;
+
+background: linear-gradient(
+135deg,
+#991b1b,
+#dc2626,
+#ef4444
+);
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+box-shadow:
+0 8px 20px rgba(220,38,38,.30),
+inset 0 1px 2px rgba(255,255,255,.25);
+
+animation: iconNeutron .5s ease;
+}
+
+.neutron-modal-icon svg {
+width: 38px;
+height: 38px;
+filter: drop-shadow(0 2px 3px rgba(0,0,0,.15));
+}
+
+@keyframes iconNeutron {
+from {
+transform: scale(.7);
+opacity: 0;
+}
+to {
+transform: scale(1);
+opacity: 1;
+}
+}
+
+.neutron-modal-box h3 {
+color: #142b4a;
+margin: 0 0 12px;
+
+font-size: 22px;
+font-weight: 800;
+}
+
+.neutron-modal-box p {
+color: #64748b;
+
+font-size: 13px;
+line-height: 1.8;
+
+margin: 0 0 25px;
+}
+
+.neutron-modal-btn {
+width: 100%;
+
+border: none;
+border-radius: 12px;
+
+padding: 14px;
+
+color: white;
+background: linear-gradient(120deg,#7f1d1d,#dc2626);
+
+font-family: 'Poppins',sans-serif;
+font-size: 14px;
+font-weight: 700;
+
+cursor: pointer;
+
+box-shadow: 0 7px 18px rgba(220,38,38,.2);
+transition: .2s;
+}
+
+.neutron-modal-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 10px 24px rgba(220,38,38,.3);
+}
+
+.neutron-modal-brand {
+margin-top: 20px;
+
+color: #94a3b8;
+font-size: 10px;
+letter-spacing: 2.5px;
+font-weight: 800;
+}
+
+@keyframes neutronPop {
+from {
+opacity: 0;
+transform: translateY(20px) scale(.92);
+}
+
+to {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+}
+
+
+/* =====================================
+MODERN BUTTON NEUTRON
+===================================== */
+
+.actions button.print-action {
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+
+min-height: 50px;
+padding: 13px 20px;
+
+border: 1px solid transparent;
+border-radius: 13px;
+
+color: #fff !important;
+font-family: 'Poppins', sans-serif;
+font-size: 14px;
+font-weight: 700;
+letter-spacing: .2px;
+
+cursor: pointer;
+overflow: hidden;
+
+box-shadow: 0 4px 10px rgba(15,23,42,.16);
+
+transition:
+transform .25s ease,
+box-shadow .25s ease,
+filter .25s ease;
+}
+
+/* TOMBOL MERAH */
+.actions button.print-action--red {
+background: linear-gradient(135deg, #ef4444, #991b1b) !important;
+border-color: #991b1b;
+}
+
+/* TOMBOL BIRU */
+.actions button.print-action--blue {
+background: linear-gradient(135deg, #64748b, #263b59) !important;
+border-color: #334155;
+}
+
+/* EFEK KILAUAN */
+.actions button.print-action::before {
+content: "";
+position: absolute;
+top: 0;
+left: -120%;
+width: 55%;
+height: 100%;
+
+background: linear-gradient(
+110deg,
+transparent,
+rgba(255,255,255,.25),
+transparent
+);
+
+transform: skewX(-20deg);
+transition: left .6s ease;
+pointer-events: none;
+}
+
+/* EFEK SAAT KURSOR DIARAHKAN */
+@media (hover: hover) {
+.actions button.print-action:hover {
+transform: translateY(-4px);
+box-shadow: 0 10px 22px rgba(15,23,42,.25);
+filter: brightness(1.12);
+}
+
+.actions button.print-action:hover::before {
+left: 140%;
+}
+}
+
+/* EFEK KLIK */
+.actions button.print-action:active {
+transform: translateY(-1px) scale(.97);
+box-shadow: 0 3px 7px rgba(15,23,42,.2);
+}
+
+/* EFEK FOKUS KEYBOARD */
+.actions button.print-action:focus-visible {
+outline: 3px solid #93c5fd;
+outline-offset: 3px;
+}
+
+/* TAMPILAN HP */
+@media (max-width: 650px) {
+.actions {
+width: 100%;
+}
+
+.actions button.print-action {
+flex: 1 1 calc(50% - 10px);
+padding: 12px 10px;
+font-size: 12px;
+}
+}
+
+/* HORMATI PENGATURAN ANIMASI PERANGKAT */
+@media (prefers-reduced-motion: reduce) {
+.actions button.print-action,
+.actions button.print-action::before {
+transition: none;
+}
+}
+
+/* =====================================
+TOMBOL STATISTIK & CETAK MINGGU
+===================================== */
+
+/* DESAIN DASAR */
+#chartButton,
+button.week-print {
+position: relative;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+
+min-height: 44px;
+padding: 11px 18px;
+
+border: 1px solid transparent !important;
+border-radius: 12px !important;
+
+color: white !important;
+font-family: 'Poppins', sans-serif !important;
+font-size: 13px;
+font-weight: 700;
+
+cursor: pointer;
+overflow: hidden;
+
+box-shadow: 0 4px 10px rgba(15,23,42,.16);
+
+transition:
+transform .25s ease,
+box-shadow .25s ease,
+filter .25s ease;
+}
+
+/* BUKA STATISTIK - MERAH */
+#chartButton {
+background: linear-gradient(135deg,#ef4444,#991b1b) !important;
+border-color: #991b1b !important;
+}
+
+/* PRINT MINGGU INI - BLUE PREMIUM */
+button.week-print {
+background: linear-gradient(
+135deg,
+#2563eb,
+#1d4ed8,
+#1e40af
+) !important;
+
+border-color: #1d4ed8 !important;
+color: #ffffff !important;
+
+gap: 9px;
+letter-spacing: 1px;
+font-weight: 800;
+}
+
+/* EFEK KILAUAN */
+#chartButton::before,
+button.week-print::before {
+content: "";
+position: absolute;
+top: 0;
+left: -120%;
+width: 55%;
+height: 100%;
+
+background: linear-gradient(
+110deg,
+transparent,
+rgba(255,255,255,.28),
+transparent
+);
+
+transform: skewX(-20deg);
+transition: left .6s ease;
+pointer-events: none;
+}
+
+/* EFEK HOVER */
+@media (hover: hover) {
+#chartButton:hover,
+button.week-print:hover {
+transform: translateY(-4px);
+box-shadow: 0 10px 20px rgba(15,23,42,.24);
+filter: brightness(1.12);
+}
+
+#chartButton:hover::before,
+button.week-print:hover::before {
+left: 140%;
+}
+}
+
+/* EFEK KLIK */
+#chartButton:active,
+button.week-print:active {
+transform: scale(.96);
+box-shadow: 0 2px 6px rgba(15,23,42,.2);
+}
+
+/* FOKUS KEYBOARD */
+#chartButton:focus-visible,
+button.week-print:focus-visible {
+outline: 3px solid #93c5fd;
+outline-offset: 3px;
+}
+
+/* ANIMASI RAMAH PENGGUNA */
+@media (prefers-reduced-motion: reduce) {
+#chartButton,
+button.week-print,
+#chartButton::before,
+button.week-print::before {
+transition: none;
+}
+}
+
+/* EFEK SAAT KURSOR DIARAHKAN */
+@media (hover: hover) {
+#weekSelect:hover,
+#teacherSelect:hover {
+border-color: #2563eb;
+transform: translateY(-2px);
+box-shadow: 0 5px 13px rgba(37,99,235,.15);
+}
+}
+
+/* EFEK SAAT DIPILIH */
+#weekSelect:focus,
+#teacherSelect:focus {
+outline: none;
+border-color: #2563eb;
+background-color: #f8fbff;
+box-shadow: 0 0 0 4px rgba(37,99,235,.13);
+}
+
+/* EFEK SAAT DITEKAN */
+#weekSelect:active,
+#teacherSelect:active {
+transform: scale(.98);
+}
+
+/* ANIMASI RAMAH PENGGUNA */
+@media (prefers-reduced-motion: reduce) {
+#weekSelect,
+#teacherSelect {
+transition: none;
+}
+}
+
+/* JADWAL TANPA ANIMASI OTOMATIS
+Jadwal hanya berubah ketika halaman dimuat ulang atau filter dipilih. */
+#schedule,
+#schedule .week,
+#schedule .day,
+#schedule .entry {
+animation: none !important;
+}
+
+/* Efek hover tetap dipertahankan */
+@media (hover: hover) {
+#schedule .entry:hover {
+background: #eff6ff;
+transform: translateX(5px);
+box-shadow: 0 3px 12px rgba(37,99,235,.08);
+}
+
+#schedule .week:hover {
+transform: translateY(-3px);
+box-shadow: 0 12px 28px rgba(30,64,175,.12);
+border-color: #93b4ef;
+}
+
+#schedule .entry:hover .time {
+color: #dc2626;
+}
+}
+
+#schedule .time {
+transition: color .25s ease;
+}
+
+/* MATIKAN ANIMASI SAAT PRINT */
+@media print {
+#schedule,
+#schedule .week,
+#schedule .day,
+#schedule .entry {
+animation: none !important;
+transition: none !important;
+transform: none !important;
+}
+}
+
+/* PENGATURAN AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+#schedule,
+#schedule .week,
+#schedule .day,
+#schedule .entry {
+animation: none !important;
+transition: none !important;
+}
+}
+
+/* KARTU STATISTIK - NAVY BLUE PREMIUM */
+.stat-card {
+position: relative;
+overflow: hidden;
+cursor: pointer;
+
+background: linear-gradient(
+135deg,
+#102a56 0%,
+#174ea6 50%,
+#2563eb 100%
+);
+
+border: 1px solid #3b82f6;
+border-radius: 18px;
+
+box-shadow: 0 6px 18px rgba(15, 42, 86, 0.22);
+
+transition: all 0.35s ease;
+}
+
+/* Font angka */
+.stat-card strong {
+color: #ffffff !important;
+font-weight: 800;
+transition: all 0.3s ease;
+}
+
+/* Font keterangan */
+.stat-card span {
+color: #dbeafe !important;
+transition: all 0.3s ease;
+}
+
+/* Efek hover */
+.stat-card:hover {
+transform: translateY(-7px);
+background: linear-gradient(
+135deg,
+#174ea6 0%,
+#2563eb 55%,
+#3b82f6 100%
+);
+
+box-shadow: 0 14px 30px rgba(37, 99, 235, 0.35);
+border-color: #93c5fd;
+}
+
+/* Efek angka ketika hover */
+.stat-card:hover strong {
+transform: scale(1.1);
+display: inline-block;
+}
+
+/* Efek kilauan */
+.stat-card::before {
+content: "";
+position: absolute;
+top: 0;
+left: -120%;
+width: 70%;
+height: 100%;
+
+background: linear-gradient(
+110deg,
+transparent,
+rgba(255,255,255,0.25),
+transparent
+);
+
+transform: skewX(-20deg);
+transition: left 0.65s ease;
+pointer-events: none;
+}
+
+.stat-card:hover::before {
+left: 150%;
+}
+
+/* Perangkat layar sentuh */
+@media (hover: none) {
+.stat-card:hover {
+transform: none;
+}
+}
+/* ANIMASI FONT SAAT GANTI ARSIP BULAN */
+@keyframes statTextChange {
+0% {
+opacity: 0;
+transform: translateY(8px);
+filter: blur(3px);
+}
+
+60% {
+opacity: 1;
+transform: translateY(-2px);
+filter: blur(0);
+}
+
+100% {
+opacity: 1;
+transform: translateY(0);
+filter: blur(0);
+}
+}
+
+.stat-card .text-animate {
+animation: statTextChange 0.65s ease both;
+}
+
+.stat-card:nth-child(1) .text-animate {
+animation-delay: 0s;
+}
+
+.stat-card:nth-child(2) .text-animate {
+animation-delay: 0.12s;
+}
+
+.stat-card:nth-child(3) .text-animate {
+animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.stat-card .text-animate {
+animation: none;
+}
+}
+/* STATISTIK LOADING EFFECT */
+.stat-card.loading-stat {
+overflow: hidden;
+pointer-events: none;
+}
+
+/* Cahaya bergerak */
+.stat-card.loading-stat::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(
+110deg,
+transparent 20%,
+rgba(255,255,255,0.25) 45%,
+transparent 70%
+);
+transform: translateX(-100%);
+animation: blueShimmer 1.2s infinite;
+pointer-events: none;
+}
+
+@keyframes blueShimmer {
+100% {
+transform: translateX(100%);
+}
+}
+
+/* Angka dan teks saat loading */
+.stat-card.loading-stat strong,
+.stat-card.loading-stat span {
+opacity: 0.45;
+transition: opacity 0.3s ease;
+}
+
+/* Menghormati pengaturan minim animasi */
+@media (prefers-reduced-motion: reduce) {
+.stat-card.loading-stat::after {
+animation: none;
+}
+}
+
+/* KARTU TOTAL SESI DAN JUMLAH PENGAJAR - ABU ABU */
+
+.stat-card:nth-child(2),
+.stat-card:nth-child(3) {
+background: linear-gradient(
+135deg,
+#64748b,
+#94a3b8,
+#cbd5e1
+) !important;
+
+border: 1px solid #cbd5e1;
+box-shadow: 0 6px 18px rgba(71,85,105,.16);
+}
+
+/* Warna angka */
+.stat-card:nth-child(2) strong,
+.stat-card:nth-child(3) strong {
+color: #ffffff !important;
+}
+
+/* Warna keterangan */
+.stat-card:nth-child(2) span,
+.stat-card:nth-child(3) span {
+color: #f8fafc !important;
+}
+
+/* Efek hover */
+.stat-card:nth-child(2):hover,
+.stat-card:nth-child(3):hover {
+background: linear-gradient(
+135deg,
+#475569,
+#64748b,
+#94a3b8
+) !important;
+
+transform: translateY(-5px);
+box-shadow: 0 12px 25px rgba(71,85,105,.25);
+}
+
+/* =================================
+ANIMASI BULAN AKTIF
+================================= */
+
+.stats .stat:first-child {
+position: relative;
+overflow: hidden;
+isolation: isolate;
+color: white !important;
+border: 1px solid #2563eb !important;
+background: linear-gradient(
+120deg,
+#142b4a,
+#2563eb,
+#60a5fa,
+#1d4ed8,
+#142b4a
+) !important;
+background-size: 300% 300% !important;
+animation: none;
+background-position: center;
+box-shadow:
+0 8px 25px rgba(37, 99, 235, 0.25);
+}
+
+/* Tulisan bulan */
+.stats .stat:first-child strong {
+color: white !important;
+position: relative;
+z-index: 2;
+text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Keterangan bulan aktif */
+.stats .stat:first-child span {
+color: #dbeafe !important;
+position: relative;
+z-index: 2;
+}
+
+/* Efek cahaya berjalan */
+.stats .stat:first-child::after {
+content: "";
+position: absolute;
+top: -50%;
+left: -100%;
+width: 55%;
+height: 200%;
+background: linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,0.35),
+transparent
+);
+transform: rotate(25deg);
+animation: monthShimmer 3.5s ease-in-out infinite;
+pointer-events: none;
+z-index: 1;
+}
+
+/* Gerakan gradasi */
+@keyframes monthGradient {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+
+/* Efek naik turun halus */
+@keyframes monthFloat {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-4px); }
+}
+
+/* Cahaya melintas */
+@keyframes monthShimmer {
+0% { left: -100%; }
+60%, 100% { left: 150%; }
+}
+
+/* WARNA TOTAL SESI DAN JUMLAH PENGAJAR */
+
+.stats .stat:nth-child(2),
+.stats .stat:nth-child(3) {
+background: linear-gradient(
+120deg,
+#64748b,
+#475569,
+#334155
+) !important;
+
+color: #ffffff !important;
+border: 1px solid #475569 !important;
+
+box-shadow: 0 5px 15px rgba(51, 65, 85, 0.15);
+}
+
+/* Angka statistik */
+.stats .stat:nth-child(2) strong,
+.stats .stat:nth-child(3) strong {
+color: #ffffff !important;
+}
+
+/* Tulisan keterangan */
+.stats .stat:nth-child(2) span,
+.stats .stat:nth-child(3) span {
+color: #e2e8f0 !important;
+}
+
+
+/* ==========================================
+ANIMASI INTERAKTIF KOLOM FILTER / SELECT
+Hover, fokus, dan saat kolom ditekan
+========================================== */
+.toolbar select {
+position: relative;
+min-height: 48px;
+border: 1px solid #cbd5e1 !important;
+border-radius: 13px !important;
+background-color: #fff !important;
+color: #1e293b !important;
+box-shadow: 0 2px 5px rgba(15,23,42,.04);
+transform: translateY(0);
+transition:
+border-color .22s ease,
+box-shadow .25s ease,
+background-color .22s ease,
+transform .22s ease;
+cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+.toolbar select:hover {
+border-color: #3b82f6 !important;
+background-color: #f8fbff !important;
+transform: translateY(-2px);
+box-shadow: 0 7px 17px rgba(37,99,235,.13);
+}
+}
+
+.toolbar select:focus,
+.toolbar select:focus-visible {
+outline: none !important;
+border-color: #2563eb !important;
+background-color: #f8fbff !important;
+box-shadow:
+0 0 0 3px rgba(59,130,246,.16),
+0 7px 18px rgba(37,99,235,.12) !important;
+transform: translateY(-1px);
+}
+
+.toolbar select:active {
+transform: scale(.985);
+box-shadow: 0 2px 7px rgba(37,99,235,.12);
+}
+
+/* Gerakan lebih halus saat keyboard atau perangkat sentuh digunakan */
+@media (prefers-reduced-motion: reduce) {
+.toolbar select {
+transition: none !important;
+}
+.toolbar select:hover,
+.toolbar select:focus,
+.toolbar select:active {
+transform: none !important;
+}
+}
+
+
+/* =========================================
+ANIMASI MASUK WEB APP SAAT BROWSER REFRESH
+========================================= */
+
+@keyframes neutronPageEnter {
+from {
+opacity: 0;
+transform: translateY(15px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.hero {
+animation: neutronPageEnter .65s ease both;
+}
+
+main {
+animation: neutronPageEnter .8s ease both;
+}
+
+/* =========================================
+ANIMASI PERGANTIAN FILTER JADWAL
+========================================= */
+
+@keyframes neutronScheduleEnter {
+0% {
+opacity: 0;
+transform: translateY(12px) scale(.99);
+filter: blur(2px);
+}
+
+60% {
+opacity: 1;
+transform: translateY(-2px) scale(1.005);
+filter: blur(0);
+}
+
+100% {
+opacity: 1;
+transform: translateY(0) scale(1);
+filter: blur(0);
+}
+}
+
+/* Aktif setiap kali isi jadwal diperbarui */
+#schedule.schedule-filter-animate {
+animation: neutronScheduleEnter .55s ease both;
+}
+
+/* Hormati pengaturan pengurangan animasi perangkat */
+@media (prefers-reduced-motion: reduce) {
+.hero,
+main,
+#schedule.schedule-filter-animate {
+animation: none !important;
+}
+}
+
+/* ANIMASI PERGANTIAN JADWAL SAAT FILTER */
+
+@keyframes neutronFilterChange {
+0% {
+opacity: 0;
+transform: translateY(14px) scale(.985);
+filter: blur(2px);
+}
+
+70% {
+opacity: 1;
+transform: translateY(-2px) scale(1.003);
+filter: blur(0);
+}
+
+100% {
+opacity: 1;
+transform: translateY(0) scale(1);
+filter: blur(0);
+}
+}
+
+/* Animasi aktif hanya saat filter pengajar/kelas berubah */
+#schedule.schedule-filter-animate {
+animation: neutronFilterChange .55s ease-out both !important;
+}
+
+/* Matikan animasi jika pengguna memilih reduced motion */
+@media (prefers-reduced-motion: reduce) {
+#schedule.schedule-filter-animate {
+animation: none !important;
+}
+}
+
+/* =========================================
+ANIMASI LOADING KARTU STATISTIK BULAN
+========================================= */
+
+.stat-card {
+position: relative;
+overflow: hidden;
+}
+
+/* Efek kilau ketika data bulan sedang dimuat */
+.stat-card.stat-loading {
+opacity: .75;
+transform: scale(.98);
+pointer-events: none;
+transition: opacity .25s ease, transform .25s ease;
+}
+
+.stat-card.stat-loading::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(
+110deg,
+transparent 20%,
+rgba(255,255,255,.35) 45%,
+transparent 70%
+);
+transform: translateX(-100%);
+animation: statShimmer 1s linear infinite;
+}
+
+@keyframes statShimmer {
+to {
+transform: translateX(100%);
+}
+}
+
+/* Animasi saat data baru selesai dimuat */
+@keyframes statMonthUpdate {
+0% {
+opacity: .3;
+transform: translateY(10px) scale(.97);
+}
+65% {
+opacity: 1;
+transform: translateY(-3px) scale(1.02);
+}
+100% {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+}
+
+.stat-card.stat-updated {
+animation: statMonthUpdate .65s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.stat-card.stat-loading,
+.stat-card.stat-updated {
+animation: none !important;
+transition: none !important;
+}
+
+.stat-card.stat-loading::after {
+animation: none !important;
+}
+}
+
+/* =====================================
+FONT LEBIH BESAR - PRINT OUT SISWA
+KHUSUS CETAK / PDF
+===================================== */
+
+@media print {
+
+body.student-print-mode .student-date-label {
+font-size: 13px !important;
+font-weight: 700 !important;
+}
+
+body.student-print-mode .student-day-title {
+font-size: 19px !important;
+}
+
+body.student-print-mode .student-session-subject {
+font-size: 18px !important;
+font-weight: 800 !important;
+line-height: 1.4 !important;
+}
+
+body.student-print-mode .student-session-detail {
+font-size: 14px !important;
+line-height: 1.8 !important;
+}
+
+body.student-print-mode .student-session-time {
+font-size: 15px !important;
+font-weight: 800 !important;
+padding: 11px 12px !important;
+}
+
+body.student-print-mode .student-session-main {
+padding: 14px !important;
+}
+
+}
+/* HEADER NEUTRON TETAP DI ATAS SAAT HALAMAN DI-SCROLL */
+.hero {
+position: sticky !important;
+top: 0 !important;
+z-index: 2000 !important;
+width: 100%;
+box-shadow: 0 4px 16px rgba(15,23,42,.12);
+}
+
+/* Saat mencetak, header kembali ke posisi normal agar hasil print rapi */
+@media print {
+.hero {
+position: static !important;
+top: auto !important;
+box-shadow: none !important;
+}
+}
+/* =====================================
+NEUTRON PULL TO REFRESH
+===================================== */
+
+#pullRefresh {
+position: fixed;
+top: -65px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 999999;
+
+background: white;
+color: #991b1b;
+
+padding: 12px 22px;
+border-radius: 30px;
+
+box-shadow: 0 5px 20px rgba(0,0,0,.15);
+
+font-family: 'Poppins', sans-serif;
+font-size: 12px;
+font-weight: 700;
+
+transition: top .2s ease;
+white-space: nowrap;
+}
+
+#pullRefresh.show {
+top: 15px;
+}
+
+#pullRefresh.refreshing {
+top: 15px;
+}
+
+#pullRefresh .refresh-icon {
+display: inline-block;
+margin-right: 7px;
+}
+
+#pullRefresh.refreshing .refresh-icon {
+animation: neutronSpin .8s linear infinite;
+}
+
+@keyframes neutronSpin {
+to {
+transform: rotate(360deg);
+}
+}
+
+
+/* =====================================
+NEUTRON RESPONSIVE SIDEBAR DASHBOARD
+===================================== */
+.dashboard-layout{
+width:min(1500px,100%);
+margin:22px auto 0;
+padding:0 22px 42px;
+display:grid;
+grid-template-columns:310px minmax(0,1fr);
+gap:22px;
+align-items:start;
+}
+.neutron-sidebar{
+position:sticky;
+top:16px;
+max-height:calc(100vh - 32px);
+overflow-y:auto;
+background:#fff;
+border:1px solid #e2e8f0;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(15,23,42,.07);
+padding:18px;
+scrollbar-width:thin;
+z-index:1001;
+}
+.sidebar-heading{display:flex;align-items:center;gap:11px;padding:3px 2px 17px;border-bottom:1px solid #edf1f6;margin-bottom:17px}
+.sidebar-brand-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#7f1d1d,#dc2626);color:white;font-size:22px;font-weight:800;box-shadow:0 5px 13px #dc262633}
+.sidebar-brand-text{display:flex;flex-direction:column;line-height:1.35}
+.sidebar-brand-text strong{font-size:14px;color:#142b4a;letter-spacing:1px}
+.sidebar-brand-text small{font-size:11px;color:#94a3b8}
+.sidebar-close{display:none;margin-left:auto;border:0;background:#f1f5f9;color:#475569;width:34px;height:34px;padding:0;border-radius:10px;font-size:23px}
+.sidebar-content .toolbar{display:flex;flex-direction:column;align-items:stretch;gap:17px;margin:0 0 17px;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.sidebar-content .controls{display:flex;flex-direction:column;align-items:stretch;gap:13px;width:100%}
+.sidebar-content .controls>div,.sidebar-content .toolbar>div{width:100%;min-width:0}
+.sidebar-content label{font-size:11px;margin-bottom:7px;color:#64748b}
+.sidebar-content select{width:100%;min-height:45px;border-radius:11px;background:#f8fafc;border-color:#dbe3ed;font-size:13px}
+.sidebar-content .actions{display:grid;grid-template-columns:1fr;gap:9px;width:100%;align-items:stretch}
+.sidebar-content .actions button.print-action{width:100%;min-height:43px;padding:10px 12px;font-size:12px;border-radius:11px}
+.sidebar-content .stats{display:grid;grid-template-columns:1fr;gap:9px;margin:0 0 17px}
+.sidebar-content .stat-card{min-height:68px;padding:12px 14px;border-radius:13px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.sidebar-content .stat-card strong{font-size:17px}
+.sidebar-content .stat-card span{font-size:10px;text-align:right}
+.sidebar-content .stat-card:first-child{min-height:75px}
+.sidebar-content section.panel[style*="margin-bottom:18px"]{padding:14px;border-radius:14px;margin-bottom:0!important}
+.sidebar-content section.panel[style*="margin-bottom:18px"] h3{font-size:14px!important}
+.sidebar-content section.panel[style*="margin-bottom:18px"] small{font-size:10px}
+.sidebar-content #chartButton{font-size:11px;padding:9px 12px;min-height:38px}
+.sidebar-content #chartContainer{height:250px!important}
+.schedule-main{width:100%;max-width:none;min-width:0;margin:0;padding:0 0 25px}
+.sidebar-toggle,.sidebar-backdrop{display:none!important}
+@media(max-width:1050px){
+.dashboard-layout{grid-template-columns:280px minmax(0,1fr);gap:16px;padding-left:16px;padding-right:16px}
+.sidebar-content .actions{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+.hero{padding:22px 18px}
+.hero h1{font-size:26px}
+.dashboard-layout{display:grid;grid-template-columns:230px minmax(420px,1fr);gap:14px;margin:12px auto 0;padding:0 12px 35px;align-items:start}
+.neutron-sidebar{position:sticky;top:10px;width:100%;max-height:calc(100vh - 20px);padding:13px;border-radius:16px}
+.sidebar-close{display:none!important}
+.schedule-main{padding-top:0;min-width:0}
+}
+@media(max-width:650px){
+body{overflow-x:auto}
+.dashboard-layout{grid-template-columns:185px minmax(360px,1fr);gap:10px;padding-left:8px;padding-right:8px}
+.neutron-sidebar{padding:10px;border-radius:13px}
+.sidebar-content .stat-card{padding:10px;gap:5px}
+.sidebar-content .stat-card strong{font-size:14px}
+.sidebar-content .stat-card span{font-size:9px}
+.sidebar-brand-mark{width:34px;height:34px;flex-basis:34px}
+.sidebar-brand-text strong{font-size:12px}
+.sidebar-brand-text small{font-size:9px}
+}
+@media print{
+.sidebar-toggle,.sidebar-backdrop,.sidebar-close,.neutron-sidebar{display:none!important}
+.dashboard-layout{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.schedule-main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:12px 0!important}
+}
+@media(prefers-reduced-motion:reduce){.neutron-sidebar{transition:none}}
+
+
+/* =====================================
+HEADER ABU-ABU + STATISTIK DI HEADER
+===================================== */
+.hero {
+background: linear-gradient(120deg, #475569 0%, #64748b 52%, #94a3b8 100%) !important;
+color: #fff !important;
+padding: 18px 24px !important;
+}
+.hero-inner {
+width: min(1500px, 100%);
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 24px;
+}
+.hero-title {
+flex: 1 1 420px;
+min-width: 260px;
+}
+.hero-title h1 {
+color: #fff !important;
+margin: 0 0 7px !important;
+}
+.hero-title p {
+color: #f1f5f9 !important;
+}
+.hero .stats {
+display: grid !important;
+grid-template-columns: repeat(3, minmax(145px, 1fr));
+gap: 10px;
+flex: 0 1 620px;
+width: min(620px, 55%);
+margin: 0 !important;
+}
+.hero .stat-card {
+min-width: 0;
+min-height: 72px;
+padding: 12px 14px;
+border-radius: 14px;
+}
+.hero .stat-card strong {
+font-size: 16px;
+}
+.hero .stat-card span {
+font-size: 10px;
+}
+@media (max-width: 1050px) {
+.hero-inner {
+align-items: flex-start;
+flex-direction: column;
+gap: 14px;
+}
+.hero-title {
+flex: none;
+width: 100%;
+}
+.hero .stats {
+width: 100%;
+max-width: 680px;
+flex: none;
+}
+}
+@media (max-width: 650px) {
+.hero {
+padding: 14px 10px !important;
+}
+.hero-title {
+min-width: 0;
+}
+.hero-title h1 {
+font-size: 21px !important;
+line-height: 1.25;
+}
+.hero .stats {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 6px;
+}
+.hero .stat-card {
+min-height: 62px;
+padding: 9px 7px;
+border-radius: 10px;
+flex-direction: column;
+align-items: flex-start;
+justify-content: center;
+gap: 3px;
+}
+.hero .stat-card strong {
+font-size: 12px;
+line-height: 1.25;
+}
+.hero .stat-card span {
+font-size: 8px;
+text-align: left;
+line-height: 1.2;
+}
+}
+@media print {
+.hero {
+background: #fff !important;
+color: #111 !important;
+padding: 0 0 14px !important;
+}
+.hero-inner {
+display: block !important;
+}
+.hero .stats {
+display: none !important;
+}
+}
+
+/* CSS LAINNYA DI SINI */
+
+
+/* SEMBUNYIKAN PULL TO REFRESH SAAT PRINT */
+@media print {
+#pullRefresh {
+display: none !important;
+}
+}
+
+/* SIDEBAR TETAP DI POSISI */
+.sidebar {
+  position: fixed !important;
+  top: 173px; /* Sesuaikan dengan tinggi header */
+  left: max(18px, calc((100% - 1500px) / 2));
+  width: 310px;
+  height: calc(100vh - 193px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1000;
+}
+
+/* AREA KONTEN UTAMA */
+.main-content {
+  margin-left: 330px;
+  min-width: 0;
+}
+
+/* TAMPILAN TABLET DAN HP */
+@media (max-width: 768px) {
+  .sidebar {
+    top: 173px;
+    left: 10px;
+    width: 280px;
+    height: calc(100vh - 183px);
+  }
+
+  .main-content {
+    margin-left: 300px;
+  }
+}
+/* DROPDOWN PRINT NEUTRON */
+
+.print-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.print-dropdown-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+
+  border-radius: 12px;
+  border: 1px solid #991b1b;
+
+  background: linear-gradient(135deg,#ef4444,#991b1b);
+  color: white;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+  list-style: none;
+
+  box-shadow: 0 5px 12px rgba(220,38,38,.2);
+  transition: .25s;
+}
+
+.print-dropdown-btn::-webkit-details-marker {
+  display: none;
+}
+
+.print-dropdown-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(220,38,38,.3);
+}
+
+.print-arrow {
+  margin-left: auto;
+  font-size: 20px;
+  transition: transform .25s;
+}
+
+.print-dropdown[open] .print-arrow {
+  transform: rotate(180deg);
+}
+
+.print-dropdown-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  margin-top: 10px;
+  padding: 10px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+
+  animation: printDrop .2s ease;
+}
+
+.print-dropdown-menu button {
+  width: 100%;
+  min-height: 43px;
+  font-size: 12px;
+}
+
+@keyframes printDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="pullRefresh">
+<span class="refresh-icon">↻</span>
+<span id="pullRefreshText">
+Tarik untuk memuat ulang
+</span>
+</div>
+<header class="hero">
+<div class="hero-inner">
+<div class="hero-title">
+<h1>JADWAL KEGIATAN BELAJAR MENGAJAR</h1>
+<p id="institution">Memuat…</p>
+</div>
+<section class="stats">
+<div class="panel stat stat-card">
+<strong id="statMonth">-</strong>
+<span>Bulan aktif</span>
+</div>
+
+<div class="panel stat stat-card">
+<strong id="statCount">0</strong>
+<span>Total sesi KBM</span>
+</div>
+
+<div class="panel stat stat-card">
+<strong id="statTeachers">0</strong>
+<span>Jumlah pengajar</span>
+</div>
+</section>
+</div>
+</header>
+<div class="dashboard-layout" id="dashboardLayout">
+<aside class="neutron-sidebar" id="neutronSidebar" aria-label="Menu pengaturan jadwal">
+<div class="sidebar-heading">
+<div class="sidebar-brand-mark">N</div>
+<div class="sidebar-brand-text"><strong>NEUTRON</strong><small>Jadwal KBM</small></div>
+</div>
+<div class="sidebar-content">
+<!-- 1. TOOLBAR ARSIP DAN FILTER -->
+<section class="toolbar panel">
+<div class="controls">
+<div>
+<label>Arsip bulan</label>
+<select id="monthSelect"></select>
+</div>
+
+<div>
+<label>Lihat minggu</label>
+<select id="weekSelect">
+<option value="">Semua minggu</option>
+</select>
+</div>
+
+<div>
+<label>Filter pengajar</label>
+<select id="teacherSelect">
+<option value="">Semua pengajar</option>
+</select>
+</div>
+
+</div>
+
+<div>
+<label>Pilih kelas untuk dicetak</label>
+<select id="classSelect">
+<option value="">Pilih kelas</option>
+</select>
+</div>
+
+
+<div class="actions">
+
+  <details class="print-dropdown">
+
+    <summary class="print-dropdown-btn">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           width="19" height="19"
+           viewBox="0 0 24 24"
+           fill="none" stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"/>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+        <rect x="6" y="14" width="12" height="8"/>
+      </svg>
+
+      <span>PRINT JADWAL</span>
+
+      <span class="print-arrow">⌄</span>
+    </summary>
+
+    <div class="print-dropdown-menu">
+
+      <button class="print-action print-action--red"
+              onclick="printAll()">
+        Print 1 Bulan
+      </button>
+
+      <button class="print-action print-action--blue"
+              onclick="printTeacher()">
+        Print per Minggu
+      </button>
+
+      <button class="print-action print-action--blue"
+              onclick="printTeacherMonth()">
+        Pengajar 1 Bulan
+      </button>
+
+      <button class="print-action print-action--red"
+              onclick="printClass('week')">
+        Siswa per Minggu
+      </button>
+
+      <button class="print-action print-action--red"
+              onclick="printClass('all')">
+        Siswa 1 Bulan
+      </button>
+
+    </div>
+  </details>
+
+</div>
+</section>
+
+
+<!-- 2. TIGA KARTU STATISTIK -->
+<!-- 3. BAGIAN STATISTIK TENTOR -->
+<section class="panel" style="margin-bottom:18px;">
+
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+
+<div>
+<h3 style="margin:0;color:#142b4a;">
+STATISTIK TENTOR
+</h3>
+
+<small style="color:#64748b;">
+Analisis jumlah sesi KBM per tentor
+</small>
+</div>
+
+<button class="primary"
+onclick="toggleChart()"
+id="chartButton">
+Buka Statistik
+</button>
+
+</div>
+
+<!-- Grafik tersembunyi saat pertama dibuka -->
+<div id="chartSection" style="display:none;margin-top:20px;">
+
+<h4 id="chartTitle">Grafik Jumlah Sesi Tentor</h4>
+
+<div id="chartContainer"
+style="position:relative;width:100%;height:350px;">
+
+<canvas id="teacherChart"></canvas>
+
+</div>
+
+</div>
+
+</section>
+
+
+</div>
+</aside>
+<main class="schedule-main">
+<!-- 4. JADWAL KBM -->
+<div class="print-heading">
+<h2 id="printTitle"></h2>
+<p id="printSubtitle"></p>
+</div>
+
+<div id="schedule" class="loading">
+Memuat jadwal…
+</div>
+
+<p class="notice">
+NEUTRON YOGYAKARTA ~ Langkah Pasti Meraih Prestasi
+</p>
+
+</main>
+</div>
+
+<!-- AREA KHUSUS PRINT OUT SISWA -->
+<div id="studentPrint"></div>
+
+<!-- MODAL NOTIFIKASI NEUTRON -->
+
+<div id="neutronModal" class="neutron-modal">
+<div class="neutron-modal-box">
+
+<div class="neutron-modal-icon">
+<svg viewBox="0 0 24 24" fill="none"
+xmlns="http://www.w3.org/2000/svg">
+<path d="M12 9V13"
+stroke="white"
+stroke-width="2.2"
+stroke-linecap="round"/>
+<path d="M12 16.5V16.6"
+stroke="white"
+stroke-width="2.5"
+stroke-linecap="round"/>
+<path d="M10.3 3.8L2.8 17.2C2 18.7 3 20.5 4.7 20.5H19.3C21 20.5 22 18.7 21.2 17.2L13.7 3.8C12.9 2.3 11.1 2.3 10.3 3.8Z"
+stroke="white"
+stroke-width="1.8"
+stroke-linejoin="round"/>
+</svg>
+</div>
+
+<h3 id="neutronModalTitle">Perhatian!</h3>
+
+<p id="neutronModalMessage">
+Pilih pengajar terlebih dahulu.
+</p>
+
+<button class="neutron-modal-btn"
+onclick="closeNeutronModal()">
+MENGERTI
+</button>
+
+<div class="neutron-modal-brand">
+NEUTRON KARANGANYAR
+</div>
+
+</div>
+</div>
+
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbx2WAQgyzYBObps342s9iMxDvcb6DTv92mepGO6EfUWTveb1lO6_hFJl4Q5O_uF3quLaA/exec';
+
+let monthData = null;
+let teacherChart = null;
+
+// Menghubungkan GitHub Pages ke Google Apps Script menggunakan JSONP
+function callAppsScriptApi(params) {
+  return new Promise((resolve, reject) => {
+    const callbackName =
+      'neutronJsonp_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
+
+    const script = document.createElement('script');
+    const query = new URLSearchParams({
+      ...params,
+      callback: callbackName
+    }).toString();
+
+    let finished = false;
+
+    const cleanup = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    };
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error('Waktu koneksi ke server habis. Coba muat ulang halaman.'));
+    }, 20000);
+
+    window[callbackName] = (response) => {
+      cleanup();
+
+      if (!response || response.success !== true) {
+        reject(new Error(response?.error || 'Server tidak mengirim data yang valid.'));
+        return;
+      }
+
+      resolve(response.data);
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error('Tidak dapat terhubung ke Google Apps Script. Periksa deployment API.'));
+    };
+
+    script.src = API_URL + '?' + query;
+    document.head.appendChild(script);
+  });
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+callAppsScriptApi({ api: 'initial' }).then(init).catch(err);
+
+document.getElementById('monthSelect')
+.addEventListener('change', () => {
+startMonthStatsAnimation();
+loadMonth();
+});
+
+document.getElementById('teacherSelect')
+.addEventListener('change', () => render(true));
+
+document.getElementById('weekSelect')
+.addEventListener('change', render);
+
+// FILTER KELAS OTOMATIS
+document.getElementById('classSelect')
+.addEventListener('change', () => render(true));
+});
+
+function init(d) {
+document.getElementById('institution').textContent = d.institution;
+
+document.getElementById('monthSelect').innerHTML =
+d.months.map(x =>
+`<option value="${x.key}">${esc(x.label)}</option>`
+).join('');
+
+document.getElementById('monthSelect').value = d.defaultMonth;
+
+loadMonth(); // Awal membuka web app tanpa animasi pergantian bulan
+}
+
+function setStatLoading(isLoading) {
+document.querySelectorAll('.stat-card').forEach(card => {
+card.classList.toggle('loading-stat', Boolean(isLoading));
+});
+}
+
+function animateStatCards() {
+const cards = document.querySelectorAll('.stat-card');
+
+cards.forEach(card => {
+const elements = card.querySelectorAll('strong, span');
+
+elements.forEach(el => {
+el.classList.remove('text-animate');
+
+// Mulai ulang animasi
+void el.offsetWidth;
+
+el.classList.add('text-animate');
+});
+});
+
+// Bersihkan class setelah animasi selesai
+setTimeout(() => {
+cards.forEach(card => {
+card.querySelectorAll('.text-animate').forEach(el => {
+el.classList.remove('text-animate');
+});
+});
+}, 1100);
+}
+
+
+// Mulai efek loading pada tiga kartu statistik
+function startMonthStatsAnimation() {
+['statMonth', 'statCount', 'statTeachers'].forEach(id => {
+const el = document.getElementById(id);
+if (!el) return;
+
+const card = el.closest('.stat-card') || el.parentElement;
+
+card.classList.remove('stat-updated');
+card.classList.add('stat-loading');
+});
+}
+
+// Jalankan animasi setelah data bulan selesai dimuat
+function finishMonthStatsAnimation() {
+document.querySelectorAll('.stat-card.stat-loading')
+.forEach(card => {
+card.classList.remove('stat-loading');
+
+void card.offsetWidth;
+
+card.classList.add('stat-updated');
+
+setTimeout(() => {
+card.classList.remove('stat-updated');
+}, 750);
+});
+}
+
+// Hapus efek loading jika terjadi kesalahan
+function cancelMonthStatsAnimation() {
+document.querySelectorAll('.stat-card.stat-loading')
+.forEach(card => {
+card.classList.remove('stat-loading');
+});
+}
+function loadMonth(
+animateStats = false,
+preserveFilters = false,
+onComplete = null
+) {
+const previousFilters = preserveFilters ? {
+week: document.getElementById('weekSelect').value,
+teacher: document.getElementById('teacherSelect').value,
+className: document.getElementById('classSelect').value
+} : null;
+setStatLoading(false);
+
+const schedule = document.getElementById('schedule');
+schedule.innerHTML =
+'<div class="loading">Memuat Jadwal…</div>';
+
+const monthKey =
+document.getElementById('monthSelect').value;
+console.log('NILAI MONTH KEY:', JSON.stringify(monthKey));
+
+if (!/^\d{4}_(0[1-9]|1[0-2])$/.test(monthKey)) {
+setStatLoading(false);
+
+document.getElementById('schedule').innerHTML =
+'<div class="panel empty">Format bulan salah: ' +
+esc(monthKey || 'KOSONG') + '</div>';
+
+return;
+}
+
+if (!monthKey) {
+setStatLoading(false);
+schedule.innerHTML =
+'<div class="panel empty">Bulan belum dipilih.</div>';
+return;
+}
+
+callAppsScriptApi({ api: 'month', key: monthKey })
+
+.then(d => {
+try {
+console.log('HASIL getMonthData:', d);
+
+// Pemeriksaan format data dari Code.gs
+if (!d || !Array.isArray(d.weeks) ||
+!Array.isArray(d.teachers)) {
+throw new Error(
+'Format data tidak sesuai. Periksa fungsi getMonthData() di Code.gs.'
+);
+}
+
+monthData = d;
+render(animateStats);
+
+// Mengisi pilihan minggu
+document.getElementById('weekSelect').innerHTML =
+'<option value="">Semua minggu</option>' +
+d.weeks.map(w =>
+`<option value="${w.number}">Minggu ${w.number} (${esc(w.label)})</option>`
+).join('');
+
+// Mengisi pilihan pengajar
+document.getElementById('teacherSelect').innerHTML =
+'<option value="">Semua pengajar</option>' +
+d.teachers.map(t =>
+`<option value="${esc(t)}">${esc(t)}</option>`
+).join('');
+
+// Mengambil daftar kelas otomatis
+const classes = [...new Set(
+d.weeks.flatMap(w =>
+(w.rows || []).flatMap(r =>
+String(r.className || '')
+.split(',')
+.map(c => c.trim())
+.filter(Boolean)
+)
+)
+)].sort();
+
+// Mengisi dropdown kelas
+document.getElementById('classSelect').innerHTML =
+'<option value="">Pilih kelas</option>' +
+classes.map(c =>
+`<option value="${esc(c)}">${esc(c)}</option>`
+).join('');
+// MEMULIHKAN FILTER SETELAH REFRESH
+if (previousFilters) {
+
+const restoreFilter = (id, value) => {
+const select = document.getElementById(id);
+
+const exists = Array.from(select.options)
+.some(option => option.value === value);
+
+select.value = exists ? value : '';
+};
+
+restoreFilter('weekSelect', previousFilters.week);
+restoreFilter('teacherSelect', previousFilters.teacher);
+restoreFilter('classSelect', previousFilters.className);
+
+}
+
+// Memperbarui statistik
+document.getElementById('statMonth').textContent =
+d.monthLabel || '-';
+
+document.getElementById('statCount').textContent =
+d.total ?? 0;
+
+document.getElementById('statTeachers').textContent =
+d.teachers.length;
+// Selesaikan animasi setelah data statistik diperbarui
+finishMonthStatsAnimation();
+
+// Animasi tiga kartu hanya saat arsip bulan diganti
+if (animateStats) {
+animateStatCards();
+}
+
+// Memperbarui judul cetak
+document.getElementById('printTitle').textContent =
+'Jadwal KBM ' + (d.monthLabel || '');
+
+document.getElementById('printSubtitle').textContent =
+document.getElementById('institution').textContent;
+
+// Matikan loading
+setStatLoading(false);
+
+
+// Tampilkan jadwal
+render(true);
+
+// Perbarui grafik jika sedang dibuka
+const chartSection =
+document.getElementById('chartSection');
+
+if (chartSection &&
+chartSection.style.display !== 'none') {
+drawTeacherChart();
+}
+if (typeof onComplete === 'function') {
+onComplete(true);
+}
+
+
+} catch (error) {
+console.error('Kesalahan pengolahan data:', error);
+
+setStatLoading(false);
+cancelMonthStatsAnimation();
+
+schedule.innerHTML =
+'<div class="panel empty">Kesalahan: ' +
+esc(error.message) + '</div>';
+
+// CALLBACK PULL TO REFRESH
+if (typeof onComplete === 'function') {
+onComplete(false);
+}
+}
+
+})
+
+
+.catch(err => {
+setStatLoading(false);
+cancelMonthStatsAnimation();
+
+console.error('Kesalahan server:', err);
+
+schedule.innerHTML =
+'<div class="panel empty">Gagal memuat jadwal: ' +
+esc(err.message || err) + '</div>';
+
+// CALLBACK PULL TO REFRESH
+if (typeof onComplete === 'function') {
+onComplete(false);
+}
+});
+}
+
+function drawTeacherChart(){
+  if (!monthData || !Array.isArray(monthData.weeks)) return;
+
+  const counts = {};
+
+  // Hitung jumlah sesi setiap tentor dari data bulan aktif
+  monthData.weeks.forEach(week => {
+    (week.rows || []).forEach(row => {
+      const teacher = row.teacher || 'Tanpa nama';
+      counts[teacher] = (counts[teacher] || 0) + 1;
+    });
+  });
+
+  // Urutkan dari jumlah sesi terbanyak
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const labels = sorted.map(item => item[0]);
+  const values = sorted.map(item => item[1]);
+
+  const canvas = document.getElementById('teacherChart');
+  const container = document.getElementById('chartContainer');
+  if (!canvas || !container) return;
+
+  // Grafik lingkaran menggunakan tinggi tetap agar tidak memanjang
+  container.style.height = '380px';
+
+  if (teacherChart) {
+    teacherChart.destroy();
+    teacherChart = null;
+  }
+
+  teacherChart = new Chart(canvas, {
+    type: 'doughnut',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Jumlah Sesi',
+        data: values,
+        backgroundColor: [
+          '#2563eb', '#dc2626', '#f59e0b', '#10b981', '#8b5cf6',
+          '#06b6d4', '#f97316', '#64748b', '#ec4899', '#84cc16',
+          '#0f766e', '#a855f7', '#eab308', '#475569', '#fb7185'
+        ],
+        borderColor: '#ffffff',
+        borderWidth: 3,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'right',
+          labels: {
+            boxWidth: 12,
+            padding: 12,
+            font: { family: 'Poppins', size: 11 }
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.label + ': ' + context.parsed + ' sesi';
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+
+function render(animate = false) {
+if (!monthData || !Array.isArray(monthData.weeks)) return;
+
+const teacher =
+document.getElementById('teacherSelect').value;
+
+const selectedWeek =
+document.getElementById('weekSelect').value;
+
+const selectedClasses =
+document.getElementById('classSelect').value
+? document.getElementById('classSelect').value.split(',')
+: [];
+
+const visibleWeeks = monthData.weeks.filter(w =>
+!selectedWeek || String(w.number) === selectedWeek
+);
+
+const out = visibleWeeks.map(w => {
+
+const rows = (w.rows || []).filter(r => {
+
+const rowClasses = String(r.className || '')
+.split(',')
+.map(c => c.trim());
+
+const matchTeacher =
+!teacher || r.teacher === teacher;
+
+const matchClass =
+selectedClasses.length === 0 ||
+selectedClasses.some(c => rowClasses.includes(c));
+
+return matchTeacher && matchClass;
+});
+
+if (!rows.length) return '';
+
+const days = {};
+
+rows.forEach(r => {
+(days[r.date] ??= []).push(r);
+});
+
+return `
+<section class="panel week">
+<div class="week-head">
+<div>
+<h2>Minggu ${w.number}</h2>
+<small>${esc(w.label)}</small>
+</div>
+
+<button class="week-print"
+onclick="printWeek(${w.number})"
+title="Cetak jadwal minggu ini">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+width="19" height="19"
+viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round">
+
+<polyline points="6 9 6 2 18 2 18 9"/>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+<rect x="6" y="14" width="12" height="8"/>
+</svg>
+
+<span>PRINT</span>
+</button>
+</div>
+
+${Object.keys(days).sort().map(k => `
+<div class="day">
+<div class="day-title">
+<span>${dayName(k)}, ${fmt(k)}</span>
+<span>${days[k].length} sesi</span>
+</div>
+
+${days[k].map(entry).join('')}
+</div>
+`).join('')}
+</section>
+`;
+}).join('');
+
+
+
+const scheduleElement = document.getElementById('schedule');
+
+scheduleElement.innerHTML =
+out || '<div class="panel empty">Belum ada jadwal untuk pilihan ini.</div>';
+
+// Animasi hanya saat filter pengajar atau kelas berubah
+if (animate) {
+scheduleElement.classList.remove('schedule-filter-animate');
+
+// Memulai ulang animasi dari awal
+void scheduleElement.offsetWidth;
+
+scheduleElement.classList.add('schedule-filter-animate');
+
+// Hapus class setelah animasi selesai
+setTimeout(() => {
+scheduleElement.classList.remove('schedule-filter-animate');
+}, 650);
+}
+
+}
+
+function entry(r){return `<div class="entry"><div class="time">${esc([r.start,r.end].filter(Boolean).join(' – ')||'Jam belum diisi')}</div><div><div class="subject">${esc(r.subject||'Mata pelajaran belum diisi')}</div><div class="meta">${esc(r.className)}${r.room?' · '+esc(r.room):''}</div></div><div>${esc(r.teacher||'Pengajar belum diisi')}${r.note?`<div class="meta">${esc(r.note)}</div>`:''}</div></div>`;}
+
+function printWithOrientation(orientation) {
+const oldStyle = document.getElementById('dynamicPrintPage');
+if (oldStyle) oldStyle.remove();
+
+const style = document.createElement('style');
+style.id = 'dynamicPrintPage';
+
+style.textContent = `
+@media print {
+@page {
+size: A4 ${orientation};
+margin: 10mm;
+}
+}
+`;
+
+document.head.appendChild(style);
+
+const cleanup = () => {
+style.remove();
+window.removeEventListener('afterprint', cleanup);
+};
+
+window.addEventListener('afterprint', cleanup);
+window.print();
+}
+function printAll() {
+if (!monthData) {
+showNeutronModal(
+'Data jadwal belum selesai dimuat. Silakan coba kembali.',
+'Data Belum Siap'
+);
+return;
+}
+
+document.getElementById('printTitle').textContent =
+'Jadwal KBM ' + monthData.monthLabel;
+
+printWithOrientation('portrait');
+}
+function showNeutronModal(message, title = 'Perhatian!') {
+
+document.getElementById('neutronModalTitle').textContent = title;
+
+document.getElementById('neutronModalMessage').textContent = message;
+
+document.getElementById('neutronModal').classList.add('show');
+
+}
+
+function closeNeutronModal() {
+
+document.getElementById('neutronModal').classList.remove('show');
+
+}
+
+
+
+// MEMBUKA MODAL NEUTRON
+function showNeutronModal(message, title = 'Perhatian!') {
+
+document.getElementById('neutronModalTitle').textContent = title;
+
+document.getElementById('neutronModalMessage').textContent = message;
+
+document.getElementById('neutronModal').classList.add('show');
+
+}
+
+
+// MENUTUP MODAL NEUTRON
+function closeNeutronModal() {
+
+document.getElementById('neutronModal').classList.remove('show');
+
+}
+
+
+// CETAK JADWAL PENGAJAR PER MINGGU
+function printTeacher(){
+
+const t = document.getElementById('teacherSelect').value;
+const selectedWeek = document.getElementById('weekSelect').value;
+
+if(!t){
+showNeutronModal('Pilih pengajar terlebih dahulu.');
+return;
+}
+
+if(!selectedWeek){
+showNeutronModal('Pilih minggu terlebih dahulu.');
+return;
+}
+
+const week = monthData.weeks.find(
+w => String(w.number) === selectedWeek
+);
+
+if(!week) return;
+
+printTeacherData(t, [week]);
+}
+
+
+// CETAK JADWAL PENGAJAR 1 BULAN
+function printTeacherMonth(){
+
+const t = document.getElementById('teacherSelect').value;
+
+if(!t){
+showNeutronModal('Pilih pengajar terlebih dahulu.');
+return;
+}
+
+printTeacherData(t, monthData.weeks);
+}
+
+
+// FUNGSI UTAMA CETAK PENGAJAR
+function printTeacherData(t, weeks){
+
+const host = document.getElementById('schedule');
+const oldHTML = host.innerHTML;
+
+let total = 0;
+
+const content = weeks.map(w => {
+
+const rows = w.rows.filter(r => r.teacher === t);
+
+if(!rows.length) return '';
+
+total += rows.length;
+
+const days = {};
+
+rows.forEach(r => {
+(days[r.date] ||= []).push(r);
+});
+
+return `
+<section class="panel week">
+<div class="week-head">
+<h2>Minggu ${w.number}</h2>
+<small>${esc(w.label)}</small>
+</div>
+
+${Object.keys(days).sort().map(date => `
+<div class="day">
+<div class="day-title">
+${dayName(date)}, ${fmt(date)}
+</div>
+${days[date].map(entry).join('')}
+</div>
+`).join('')}
+</section>
+`;
+}).join('');
+
+if(!total){
+showNeutronModal(
+'Tidak ada jadwal untuk pengajar ini pada periode tersebut.'
+);
+return;
+}
+
+host.innerHTML = content;
+
+document.getElementById('printTitle').textContent =
+'Jadwal KBM ' + monthData.monthLabel + ' — ' + t;
+
+document.getElementById('printSubtitle').textContent =
+document.getElementById('institution').textContent;
+
+const cleanup = () => {
+host.innerHTML = oldHTML;
+window.removeEventListener('afterprint', cleanup);
+};
+
+window.addEventListener('afterprint', cleanup);
+
+printWithOrientation('portrait');
+}
+
+// FUNGSI CETAK JADWAL BERDASARKAN DATA
+function printScheduleRows(rows, title) {
+
+const host = document.getElementById('schedule');
+
+const oldHTML = host.innerHTML;
+const oldTitle = document.getElementById('printTitle').textContent;
+
+const days = {};
+
+rows.forEach(r => {
+if (!days[r.date]) days[r.date] = [];
+days[r.date].push(r);
+});
+
+const content = Object.keys(days).sort().map(date => {
+
+const sortedRows = days[date].sort(
+(a, b) => (a.start || '').localeCompare(b.start || '')
+);
+
+return `
+<div class="day">
+
+<div class="day-title">
+${dayName(date)}, ${fmt(date)}
+<span>${sortedRows.length} sesi</span>
+</div>
+
+${sortedRows.map(entry).join('')}
+
+</div>
+`;
+
+}).join('');
+
+host.innerHTML = `
+<section class="panel week">
+
+<div class="week-head">
+<h2>${esc(title)}</h2>
+</div>
+
+${content}
+
+</section>
+`;
+
+document.getElementById('printTitle').textContent = title;
+
+printWithOrientation('portrait');
+
+host.innerHTML = oldHTML;
+document.getElementById('printTitle').textContent = oldTitle;
+}
+
+function printWeek(n) {
+const t = document.getElementById('teacherSelect').value;
+
+const w = monthData.weeks.find(
+x => String(x.number) === String(n)
+);
+
+if (!w) {
+showNeutronModal('Minggu yang dipilih tidak ditemukan.');
+return;
+}
+
+const host = document.getElementById('schedule');
+const oldHTML = host.innerHTML;
+const titleElement = document.getElementById('printTitle');
+const oldTitle = titleElement.textContent;
+
+const rows = w.rows.filter(
+r => !t || r.teacher === t
+);
+
+if (!rows.length) {
+showNeutronModal('Tidak ada jadwal pada minggu ini.');
+return;
+}
+
+const days = {};
+
+rows.forEach(r => {
+if (!days[r.date]) days[r.date] = [];
+days[r.date].push(r);
+});
+
+// Tampilkan hanya jadwal minggu yang dipilih
+host.innerHTML = `
+<section class="panel week">
+<div class="week-head">
+<h2>Minggu ${n} — ${esc(w.label)}</h2>
+</div>
+
+${Object.keys(days).sort().map(k => `
+<div class="day">
+<div class="day-title">
+${dayName(k)}, ${fmt(k)}
+</div>
+${days[k].map(entry).join('')}
+</div>
+`).join('')}
+</section>
+`;
+
+titleElement.textContent =
+'Jadwal KBM ' + monthData.monthLabel + ' — Minggu ' + n;
+
+// Pulihkan tampilan setelah proses cetak selesai
+let cleaned = false;
+
+const cleanup = () => {
+if (cleaned) return;
+cleaned = true;
+
+host.innerHTML = oldHTML;
+titleElement.textContent = oldTitle;
+
+window.removeEventListener('afterprint', cleanup);
+window.removeEventListener('focus', onPrintFocus);
+};
+
+// Cadangan untuk Safari iPad
+const onPrintFocus = () => {
+setTimeout(cleanup, 500);
+};
+
+window.addEventListener('afterprint', cleanup);
+window.addEventListener('focus', onPrintFocus);
+
+// Panggil cetak langsung dari klik pengguna
+printWithOrientation('portrait');
+}
+function dayName(k){return ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][new Date(k+'T12:00:00').getDay()];}function fmt(k){return new Date(k+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});}function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}function err(e){document.getElementById('schedule').innerHTML='<div class="panel empty">Error: '+esc(e.message||e)+'</div>';}
+function toggleChart(){
+
+const section = document.getElementById('chartSection');
+const button = document.getElementById('chartButton');
+
+if(!section || !button){
+showNeutronModal(
+'Bagian statistik tidak ditemukan. Silakan refresh halaman.',
+'Statistik Tidak Tersedia'
+);
+return;
+}
+
+if(section.style.display === 'none'){
+
+section.style.display = 'block';
+button.textContent = 'Sembunyikan Statistik';
+
+if(typeof drawTeacherChart === 'function'){
+drawTeacherChart();
+}
+
+}else{
+
+section.style.display = 'none';
+button.textContent = 'Buka Statistik';
+
+}
+}
+
+
+
+
+function printClass(mode = 'week') {
+
+const selectedClass =
+document.getElementById('classSelect').value;
+
+const selectedWeekValue =
+document.getElementById('weekSelect').value;
+
+if (!selectedClass) {
+showNeutronModal(
+'Silakan pilih kelas terlebih dahulu.',
+'Kelas Belum Dipilih'
+);
+return;
+}
+
+if (!monthData) {
+showNeutronModal(
+'Data jadwal belum selesai dimuat. Silakan coba kembali.',
+'Data Belum Siap'
+);
+return;
+}
+
+let targetWeeks;
+
+if (mode === 'all') {
+targetWeeks = monthData.weeks;
+} else {
+if (!selectedWeekValue) {
+showNeutronModal(
+'Silakan pilih minggu terlebih dahulu sebelum mencetak jadwal.',
+'Minggu Belum Dipilih'
+);
+return;
+}
+
+const selectedWeek = monthData.weeks.find(
+w => String(w.number) === selectedWeekValue
+);
+
+if (!selectedWeek) {
+showNeutronModal(
+'Minggu yang Anda pilih tidak ditemukan. Silakan pilih kembali.',
+'Minggu Tidak Ditemukan'
+);
+return;
+}
+
+targetWeeks = [selectedWeek];
+}
+
+const LOGO_URL =
+'https://drive.google.com/thumbnail?id=14BiPF7u--k2OZiWHH6tNG566BRcMDOv1&sz=w1000';
+
+const weekdayOrder = [
+'Senin', 'Selasa', 'Rabu', 'Kamis',
+'Jumat', 'Sabtu', 'Minggu'
+];
+
+// Ambil jadwal kelas dari seluruh minggu
+const allRows = [];
+
+targetWeeks.forEach(week => {
+week.rows.forEach(r => {
+const classes = String(r.className || '')
+.split(',')
+.map(c => c.trim());
+
+if (classes.includes(selectedClass)) {
+allRows.push(r);
+}
+});
+});
+
+if (!allRows.length) {
+showNeutronModal(
+'Tidak ditemukan jadwal untuk kelas ini pada periode yang dipilih.',
+'Jadwal Tidak Ditemukan'
+);
+return;
+}
+
+// Kelompokkan berdasarkan tanggal
+const dates = {};
+
+allRows.forEach(r => {
+if (!dates[r.date]) {
+dates[r.date] = [];
+}
+
+dates[r.date].push(r);
+});
+
+const sortedDates = Object.keys(dates).sort();
+
+// MODE CETAK SEMUA MINGGU
+let scheduleHtml = '';
+
+if (mode === 'all') {
+
+scheduleHtml = sortedDates.map(date => `
+<div class="student-day">
+
+<div class="student-date-label">
+${fmt(date)}
+</div>
+
+${dates[date]
+.sort((a, b) =>
+(a.start || '').localeCompare(b.start || '')
+)
+.map(r => `
+<div class="student-session">
+
+<div class="student-session-main">
+
+<div class="student-session-subject">
+${esc(r.subject || 'Mata Pelajaran')}
+</div>
+
+<div class="student-session-detail">
+Tentor: ${esc(r.teacher || '-')}<br>
+Ruang: ${esc(r.room || '-')}
+</div>
+
+</div>
+
+<div class="student-session-time">
+${esc(
+[r.start, r.end]
+.filter(Boolean)
+.join(' – ') || 'Jam belum diisi'
+)}
+</div>
+
+</div>
+`).join('')}
+
+</div>
+`).join('');
+
+} else {
+
+// MODE CETAK SATU MINGGU
+const grouped = {};
+
+sortedDates.forEach(date => {
+const day = dayName(date);
+
+if (!grouped[day]) {
+grouped[day] = [];
+}
+
+grouped[day].push(date);
+});
+
+scheduleHtml = weekdayOrder
+.filter(day => grouped[day])
+.map(day => `
+<div class="student-day">
+
+<div class="student-day-title">
+${day.toUpperCase()}
+</div>
+
+${grouped[day].map(date => `
+<div class="student-date">
+
+<div class="student-date-label">
+${fmt(date)}
+</div>
+
+${dates[date]
+.sort((a, b) =>
+(a.start || '').localeCompare(b.start || '')
+)
+.map(r => `
+<div class="student-session">
+
+<div class="student-session-main">
+
+<div class="student-session-subject">
+${esc(r.subject || 'Mata Pelajaran')}
+</div>
+
+<div class="student-session-detail">
+Tentor: ${esc(r.teacher || '-')}<br>
+Ruang: ${esc(r.room || '-')}
+</div>
+
+</div>
+
+<div class="student-session-time">
+${esc(
+[r.start, r.end]
+.filter(Boolean)
+.join(' – ') || 'Jam belum diisi'
+)}
+</div>
+
+</div>
+`).join('')}
+
+</div>
+`).join('')}
+
+</div>
+`).join('');
+}
+
+
+// Satu halaman utama untuk seluruh jadwal
+const host = document.getElementById('studentPrint');
+
+host.innerHTML = `
+<div class="student-page student-week-page">
+
+<header class="student-header">
+<div>
+<h1>JADWAL BIMBINGAN SISWA</h1>
+<p>LEMBIMJAR NEUTRON KARANGANYAR</p>
+</div>
+
+<img class="student-logo"
+src="${LOGO_URL}"
+alt="Logo Neutron">
+</header>
+
+<section class="student-info">
+
+<div class="student-info-box">
+<small>Periode</small>
+<strong>${esc(monthData.monthLabel)}</strong>
+</div>
+
+<div class="student-info-box">
+<small>Kelas</small>
+<strong>${esc(selectedClass)}</strong>
+</div>
+
+${mode === 'week' ? `
+<div class="student-info-box">
+<small>Minggu</small>
+<strong>Minggu ${targetWeeks[0].number}</strong>
+</div>
+` : ''}
+
+</section>
+
+${mode === 'week' ? `
+<div class="student-week-heading">
+<strong>Jadwal Minggu ${targetWeeks[0].number}</strong>
+<div>
+${esc(targetWeeks[0].label)} · ${allRows.length} Sesi
+</div>
+</div>
+` : ''}
+
+<section class="student-days">
+${scheduleHtml}
+</section>
+
+<footer class="student-footer">
+LEMBIMJAR NEUTRON KARANGANYAR
+</footer>
+
+</div>
+`;
+
+
+// AKTIFKAN MODE CETAK SISWA
+document.body.classList.add('student-print-mode');
+
+if (mode === 'all') {
+document.body.classList.add('student-all-weeks');
+}
+
+// PEMULIHAN TAMPILAN SETELAH PRINT
+let cleaned = false;
+
+const cleanup = () => {
+if (cleaned) return;
+cleaned = true;
+
+document.body.classList.remove('student-print-mode');
+document.body.classList.remove('student-all-weeks');
+
+host.innerHTML = '';
+
+const printStyle =
+document.getElementById('dynamicPrintPage');
+
+if (printStyle) {
+printStyle.remove();
+}
+
+window.removeEventListener('afterprint', cleanup);
+window.removeEventListener('focus', onPrintFocus);
+};
+
+// Cadangan pemulihan saat Safari kembali dari dialog cetak
+const onPrintFocus = () => {
+setTimeout(cleanup, 500);
+};
+
+window.addEventListener('afterprint', cleanup);
+window.addEventListener('focus', onPrintFocus);
+
+// PENTING: Panggil print langsung dari klik pengguna
+// Jangan dibungkus Promise, setTimeout, atau finally.
+printWithOrientation('landscape');
+}
+
+
+/* =====================================
+NEUTRON PULL TO REFRESH
+REFRESH DATA TANPA RELOAD HALAMAN
+===================================== */
+
+(function () {
+
+let startY = 0;
+let pullDistance = 0;
+let isPulling = false;
+
+const threshold = 90;
+
+const indicator =
+document.getElementById('pullRefresh');
+
+const indicatorText =
+document.getElementById('pullRefreshText');
+
+if (!indicator || !indicatorText) return;
+
+function hideIndicator() {
+indicator.classList.remove('show', 'refreshing');
+}
+
+function resetPull() {
+isPulling = false;
+pullDistance = 0;
+}
+
+document.addEventListener('touchstart', function(e) {
+
+if (window.scrollY <= 0 &&
+!indicator.classList.contains('refreshing')) {
+
+startY = e.touches[0].clientY;
+pullDistance = 0;
+isPulling = true;
+
+}
+
+}, { passive: true });
+
+
+document.addEventListener('touchmove', function(e) {
+
+if (!isPulling || window.scrollY > 0) return;
+
+const currentY = e.touches[0].clientY;
+
+pullDistance = currentY - startY;
+
+if (pullDistance > 10) {
+
+e.preventDefault();
+
+indicator.classList.add('show');
+
+indicatorText.textContent =
+pullDistance >= threshold
+? 'Lepaskan untuk memuat ulang'
+: 'Tarik untuk memuat ulang';
+
+}
+
+}, { passive: false });
+
+
+document.addEventListener('touchend', function() {
+
+if (!isPulling) return;
+
+const shouldRefresh = pullDistance >= threshold;
+
+resetPull();
+
+if (!shouldRefresh) {
+hideIndicator();
+return;
+}
+
+indicator.classList.add('show', 'refreshing');
+
+indicatorText.textContent =
+'Memperbarui jadwal...';
+
+// AMBIL DATA TERBARU DARI GOOGLE SHEETS
+// TANPA MEMUAT ULANG SELURUH HALAMAN
+
+loadMonth(false, true, function(success) {
+
+indicatorText.textContent = success
+? 'Jadwal berhasil diperbarui!'
+: 'Gagal memuat jadwal. Coba lagi.';
+
+indicator.classList.remove('refreshing');
+
+setTimeout(function() {
+hideIndicator();
+}, 1200);
+
+});
+
+}, { passive: true });
+
+
+document.addEventListener('touchcancel', function() {
+resetPull();
+hideIndicator();
+}, { passive: true });
+
+})();
+</script>
+</body>
+</html>
